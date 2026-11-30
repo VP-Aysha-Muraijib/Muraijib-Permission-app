@@ -1,0 +1,46 @@
+# -*- coding: utf-8 -*-
+BASE='/tmp/claude-0/-home-user-Muraijib-Permission-app/8f6a88b6-523b-54a7-a25d-16b0f2fb94db/scratchpad'
+ns={}; exec(compile(open(BASE+'/build_platform.py',encoding='utf-8').read(),'bp','exec'),ns)
+CSS=ns['CSS']; form=ns['form']; hdr4=ns['hdr4']; th=ns['th']; ce=ns['ce']; note=ns['note']
+FONT=open(BASE+'/gf_embedded.css',encoding='utf-8').read()
+
+AUDIT=[("اللغة الإنجليزية",["هيبة غابري","حكيمة","جيهان"]),
+       ("الرياضيات",["حصة السبوسي","حصة الأحبابي","سهيلة الكتبي","سندس","دعاء"]),
+       ("العلوم",["مريم خليفة الدرمكي","جميلة الكعبي","صفية الهاشمي","موزة مضاوي"]),
+       ("اللغة العربية",["زلفة الظاهري","مريم العتيبة","ثمنة المحرمي"])]
+
+def ce(): return '<td class="e"></td>'
+hd=('<tr>'+th("المادة","w1")+th("م","wn")+th("اسم المدقِّقة")+th("التوقيع","w2")+th("تاريخ التدقيق","w2")+'</tr>')
+rows=""
+for subj,names in AUDIT:
+    for j,nm in enumerate(names):
+        if j==0:
+            rows+=f'<tr><td class="subj" rowspan="{len(names)}">{subj}</td><td class="cm">1</td><td class="nm">{nm}</td>{ce()}{ce()}</tr>'
+        else:
+            rows+=f'<tr><td class="cm">{j+1}</td><td class="nm">{nm}</td>{ce()}{ce()}</tr>'
+main=f'<table class="t audit">{hd}{rows}</table>'
+
+foot=('<table class="t"><tr>'+th("منسّقة التدقيق")+th("التوقيع")+th("اعتماد / مديرة المدرسة")+th("التوقيع")+'</tr>'
+      f'<tr>{ce()}{ce()}<td class="ctr">د. اليازية نخيرة الظاهري</td>{ce()}</tr></table>')
+
+body=(hdr4()+main
+      +note("تتولّى المدقِّقات مراجعة دقّة تصحيح ورصد درجات المادة بعد انتهاء التصحيح، والتأكد من مطابقة الدرجات الورقية "
+            "للنظام الإلكتروني، وتوثيق أي ملاحظة قبل اعتماد النتائج.")
+      +foot)
+sec=form("","جدول التدقيق — لجان تدقيق درجات الاختبارات","اختبارات نهاية الفصل الدراسي الأول · 2026/2027",body)
+i=sec.index('<div class="sheet">'); sheet=sec[i:].rsplit('</section>',1)[0].rstrip()
+
+EXTRA="""
+@page{size:A4 portrait;margin:9mm}
+html,body{background:#fff}body{margin:0;padding:0}
+.sheet{box-shadow:none;border-radius:0;padding:0;margin:0}
+[contenteditable]{outline:none}.no-print{display:none!important}
+table.audit td{height:34px}
+table.audit td.subj{background:#5E9A78;color:#fff;font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:14px;text-align:center;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.audit td.nm{font-weight:700;text-align:center}
+table.audit td.cm{font-weight:700}
+td.ctr{text-align:center;font-weight:700}
+"""
+doc=f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>{FONT}\n{CSS}\n{EXTRA}</style></head><body>{sheet}</body></html>'
+open(BASE+'/audit.html','w',encoding='utf-8').write(doc)
+print('ok subjects',len(AUDIT),'auditors',sum(len(n) for _,n in AUDIT))
