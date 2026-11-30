@@ -10,14 +10,14 @@ AUDIT=[("اللغة الإنجليزية",["هيبة غابري","حكيمة","�
        ("اللغة العربية",["زلفة الظاهري","مريم العتيبة","ثمنة المحرمي"])]
 
 def ce(): return '<td class="e"></td>'
-hd=('<tr>'+th("المادة","w1")+th("م","wn")+th("اسم المدقِّقة")+th("التوقيع","w2")+th("تاريخ التدقيق","w2")+'</tr>')
+hd=('<tr>'+th("المادة","w1")+th("م","wn")+th("اسم المدقِّقة")+th("الصف","w2")+th("عدد المغلفات","w2")+th("عدد الأوراق","w2")+th("التوقيع","w2")+th("تاريخ التدقيق","w2")+'</tr>')
 rows=""
 for subj,names in AUDIT:
     for j,nm in enumerate(names):
         if j==0:
-            rows+=f'<tr><td class="subj" rowspan="{len(names)}">{subj}</td><td class="cm">1</td><td class="nm">{nm}</td>{ce()}{ce()}</tr>'
+            rows+=f'<tr><td class="subj" rowspan="{len(names)}">{subj}</td><td class="cm">1</td><td class="nm">{nm}</td>{ce()}{ce()}{ce()}{ce()}{ce()}</tr>'
         else:
-            rows+=f'<tr><td class="cm">{j+1}</td><td class="nm">{nm}</td>{ce()}{ce()}</tr>'
+            rows+=f'<tr><td class="cm">{j+1}</td><td class="nm">{nm}</td>{ce()}{ce()}{ce()}{ce()}{ce()}</tr>'
 main=f'<table class="t audit">{hd}{rows}</table>'
 
 foot=('<table class="t"><tr>'+th("منسّقة التدقيق")+th("التوقيع")+th("اعتماد / مديرة المدرسة")+th("التوقيع")+'</tr>'
@@ -31,13 +31,15 @@ sec=form("","جدول تدقيق جمع الدرجات في الورقة الا�
 i=sec.index('<div class="sheet">'); sheet=sec[i:].rsplit('</section>',1)[0].rstrip()
 
 EXTRA="""
-@page{size:A4 portrait;margin:9mm}
+@page{size:A4 portrait;margin:8mm}
 html,body{background:#fff}body{margin:0;padding:0}
 .sheet{box-shadow:none;border-radius:0;padding:0;margin:0}
 [contenteditable]{outline:none}.no-print{display:none!important}
-table.audit td{height:34px}
-table.audit td.subj{background:#5E9A78;color:#fff;font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:14px;text-align:center;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-table.audit td.nm{font-weight:700;text-align:center}
+table.audit{font-size:11px}
+table.audit th{font-size:10.5px;padding:6px 3px}
+table.audit td{height:29px;padding:3px 3px}
+table.audit td.subj{background:#5E9A78;color:#fff;font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:13px;text-align:center;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.audit td.nm{font-weight:700;text-align:center;font-size:11px}
 table.audit td.cm{font-weight:700}
 td.ctr{text-align:center;font-weight:700}
 """
