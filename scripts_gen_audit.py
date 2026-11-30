@@ -4,10 +4,10 @@ ns={}; exec(compile(open(BASE+'/build_platform.py',encoding='utf-8').read(),'bp'
 CSS=ns['CSS']; form=ns['form']; hdr4=ns['hdr4']; th=ns['th']; ce=ns['ce']; note=ns['note']
 FONT=open(BASE+'/gf_embedded.css',encoding='utf-8').read()
 
-AUDIT=[("اللغة الإنجليزية",["هيبة غابري","حكيمة","جيهان"]),
+AUDIT=[("اللغة الإنجليزية",["هيبة غابري","حكيمة","جيهان","أماني الجعيدي"]),
        ("الرياضيات",["حصة السبوسي","حصة الأحبابي","سهيلة الكتبي","أمل القبيسي","دعاء"]),
-       ("العلوم",["مريم خليفة الدرمكي","جميلة الكعبي","صفية الهاشمي","موزة مضاوي"]),
-       ("اللغة العربية",["زلفة الظاهري","مريم العتيبة","ثمنة المحرمي"])]
+       ("العلوم",["مريم خليفة الدرمكي","جميلة الكعبي","صفية الهاشمي","موزة مضاوي","العنود البريكي"]),
+       ("اللغة العربية",["زلفة الظاهري","مريم العتيبة","ثمنة المحرمي","حمدة الظاهري"])]
 
 def ce(): return '<td class="e"></td>'
 hd=('<tr>'+th("المادة","subjh")+th("م","wn")+th("اسم المدقِّقة","nmh")+th("الصف","clsh")+th("عدد المغلفات","numh")+th("عدد الأوراق","numh")+th("التوقيع","sigh")+th("تاريخ التدقيق","dateh")+'</tr>')
@@ -37,7 +37,7 @@ html,body{background:#fff}body{margin:0;padding:0}
 [contenteditable]{outline:none}.no-print{display:none!important}
 table.audit{font-size:11px;table-layout:fixed}
 table.audit th{font-size:10.5px;padding:7px 3px;line-height:1.25}
-table.audit td{height:39px;padding:3px 4px;vertical-align:middle}
+table.audit td{height:33px;padding:3px 4px;vertical-align:middle}
 table.audit td.subj{width:82px;background:#5E9A78;color:#fff;font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:13px;text-align:center;vertical-align:middle;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 table.audit th.subjh{width:82px}
 table.audit td.nm{width:190px;font-weight:700;text-align:center;font-size:12px;white-space:nowrap}
