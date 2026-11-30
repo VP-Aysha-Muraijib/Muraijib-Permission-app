@@ -10,7 +10,7 @@ AUDIT=[("اللغة الإنجليزية",["هيبة غابري","حكيمة","�
        ("اللغة العربية",["زلفة الظاهري","مريم العتيبة","ثمنة المحرمي"])]
 
 def ce(): return '<td class="e"></td>'
-hd=('<tr>'+th("المادة","subjh")+th("م","wn")+th("اسم المدقِّقة","nmh")+th("الصف","w2")+th("عدد المغلفات","w2")+th("عدد الأوراق","w2")+th("التوقيع","w2")+th("تاريخ التدقيق","w2")+'</tr>')
+hd=('<tr>'+th("المادة","subjh")+th("م","wn")+th("اسم المدقِّقة","nmh")+th("الصف","clsh")+th("عدد المغلفات","numh")+th("عدد الأوراق","numh")+th("التوقيع","sigh")+th("تاريخ التدقيق","dateh")+'</tr>')
 rows=""
 for subj,names in AUDIT:
     for j,nm in enumerate(names):
@@ -35,14 +35,19 @@ EXTRA="""
 html,body{background:#fff}body{margin:0;padding:0}
 .sheet{box-shadow:none;border-radius:0;padding:0;margin:0}
 [contenteditable]{outline:none}.no-print{display:none!important}
-table.audit{font-size:11px}
-table.audit th{font-size:10.5px;padding:6px 3px}
-table.audit td{height:29px;padding:3px 3px}
-table.audit td.subj{width:84px;background:#5E9A78;color:#fff;font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:12px;text-align:center;vertical-align:middle;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-table.audit th.subjh{width:84px}
-table.audit td.nm{width:200px;font-weight:700;text-align:center;font-size:12px;white-space:nowrap}
-table.audit th.nmh{width:200px}
-table.audit td.cm{font-weight:700}
+table.audit{font-size:11px;table-layout:fixed}
+table.audit th{font-size:10.5px;padding:7px 3px;line-height:1.25}
+table.audit td{height:39px;padding:3px 4px;vertical-align:middle}
+table.audit td.subj{width:82px;background:#5E9A78;color:#fff;font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:13px;text-align:center;vertical-align:middle;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.audit th.subjh{width:82px}
+table.audit td.nm{width:190px;font-weight:700;text-align:center;font-size:12px;white-space:nowrap}
+table.audit th.nmh{width:190px}
+table.audit th.wn,table.audit td.cm{width:34px;font-weight:700;text-align:center}
+table.audit th.clsh{width:58px}
+table.audit th.numh{width:76px}
+table.audit th.dateh{width:92px}
+/* تظليل خفيف متناوب لتتبّع السطر أفقياً */
+table.audit tr:nth-child(even) td:not(.subj){background:#F4F8F5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 td.ctr{text-align:center;font-weight:700}
 """
 doc=f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>{FONT}\n{CSS}\n{EXTRA}</style></head><body>{sheet}</body></html>'
