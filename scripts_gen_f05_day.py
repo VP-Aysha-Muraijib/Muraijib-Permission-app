@@ -53,13 +53,21 @@ def sess_tbl():
             f'<td><span class="ar">{e(day["subject"])}</span><span class="en">{e(subj_en)}</span></td>'
             f'<td><span class="ar">صباحية</span><span class="en">Morning</span></td></tr></table>')
 
+def twoname(n):
+    # الاسم الثنائي: أول كلمتين — مع إبقاء الأسماء المدمجة (مثل: Diana و Jaqline) كما هي
+    if not n: return n
+    s=str(n).strip()
+    if ' و ' in s: return s
+    p=s.split()
+    return ' '.join(p[:2]) if len(p)>2 else s
+
 def hall_tbl(items):
     rows=""
     for n,(h,mon) in enumerate(items,1):
         cmt = h.get('grade')=='لجنة'
         rows+=(f'<tr class="{ "cmt" if cmt else "" }"><td class="cm">{n}</td>'
                f'<td class="rh">{e(h["hall"])}</td><td>{e(h.get("count") or "—")}</td>'
-               f'<td class="nm">{e(mon)}</td><td></td>'
+               f'<td class="nm">{e(twoname(mon))}</td><td></td>'
                f'<td></td><td></td></tr>')
     heads=(th("م","No.")+th("القاعة / الشعبة","Hall / Section")+th("عدد الطالبات","Students")+
            th("المراقِبة (الملاحِظة)","Invigilator (Observer)")+th("التوقيع","Signature")+
