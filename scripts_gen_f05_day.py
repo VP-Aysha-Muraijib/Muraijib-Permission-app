@@ -57,7 +57,7 @@ def twoname(n):
     # الاسم الثنائي: أول كلمتين — مع إبقاء الأسماء المدمجة (مثل: Diana و Jaqline) كما هي
     if not n: return n
     s=str(n).strip()
-    if ' و ' in s: return s
+    if ' و ' in s or '·' in s or '(' in s: return s   # أسماء مدمجة أو مقسّمة ورقي/إلكتروني
     p=s.split()
     return ' '.join(p[:2]) if len(p)>2 else s
 
