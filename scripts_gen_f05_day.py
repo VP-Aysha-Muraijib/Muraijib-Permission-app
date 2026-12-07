@@ -96,7 +96,9 @@ def foot():
     return (f'<table class="t"><tr>{heads}</tr>'
             '<tr><td>د. اليازية نخيرة الظاهري</td><td></td><td></td></tr></table>')
 
-note=('<div class="note"><span class="ar">يُمنع إدخال الهواتف والأجهزة الإلكترونية إلى قاعات الاختبار طوال الجلسة. '
+_sess=d.get('sessions')
+_sessln=(f'<span class="ar" style="display:block;margin-bottom:4px"><b>الجلسات:</b> {_sess}</span>' if _sess else '')
+note=('<div class="note">'+_sessln+'<span class="ar">يُمنع إدخال الهواتف والأجهزة الإلكترونية إلى قاعات الاختبار طوال الجلسة. '
       'يُترك حقل «البديل» فارغاً ويُعبَّأ عند الحاجة من مراقبات الاحتياط قبل بدء الجلسة أو أثناءها بعلم إشراف الدور.</span>'
       '<span class="en">Mobile phones and electronic devices are prohibited in exam halls throughout the session. '
       'The “Substitute” field is left blank and filled when needed from the reserve invigilators, before or during '
