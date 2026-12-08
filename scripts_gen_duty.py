@@ -8,14 +8,21 @@ FONT=open(BASE+'/gf_embedded.css',encoding='utf-8').read()
 ROWS=[("الأربعاء","2026/12/09",["ناعمة الكعبي","Robyn"],["Sheeja","نمارق"]),
       ("الخميس","2026/12/10",["Raheela","شمسة عزيز"],["هيبة غابري","أمل القبيسي"])]
 
-def names(lst):
-    return '<div class="nmwrap">'+''.join(f'<span class="nm">{n}</span>' for n in lst)+'</div>'
-
-hd=('<tr>'+th("اسم المناوبة","w1")+th("مناوبة السيارات الخاصة")+th("مناوبة الباصات")+th("التوقيع","w2")+'</tr>')
+hd=('<tr>'+th("اسم المناوبة","w1")+th("نوع المناوبة","w2")+th("اسم المعلمة")+th("التوقيع")+'</tr>')
 rows=""
 for day,date,cars,buses in ROWS:
     shift=f'<div class="shift"><b>يوم {day}</b><span class="dt">{date}</span></div>'
-    rows+=f'<tr><td class="subj2">{shift}</td><td class="cell">{names(cars)}</td><td class="cell">{names(buses)}</td>{ce()}</tr>'
+    total=len(cars)+len(buses)
+    first=True
+    for grp,lst in [("السيارات الخاصة",cars),("الباصات",buses)]:
+        for j,nm in enumerate(lst):
+            tds=""
+            if first:
+                tds+=f'<td class="subj2" rowspan="{total}">{shift}</td>'; first=False
+            if j==0:
+                tds+=f'<td class="typ" rowspan="{len(lst)}">{grp}</td>'
+            tds+=f'<td class="nm">{nm}</td>{ce()}'
+            rows+=f'<tr>{tds}</tr>'
 main=f'<table class="t duty">{hd}{rows}</table>'
 
 foot=('<table class="t"><tr>'+th("منسّقة المناوبة")+th("التوقيع")+th("اعتماد / مديرة المدرسة")+th("التوقيع")+'</tr>'
@@ -33,12 +40,12 @@ EXTRA="""
 html,body{background:#fff}body{margin:0;padding:0}
 .sheet{box-shadow:none;border-radius:0;padding:0;margin:0}
 [contenteditable]{outline:none}.no-print{display:none!important}
-table.duty td{height:70px;vertical-align:middle;padding:8px}
+table.duty td{height:54px;vertical-align:middle;padding:8px}
 table.duty td.subj2{background:#5E9A78;color:#fff;text-align:center;width:150px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 table.duty td.subj2 .shift b{font-family:'Cairo','Tajawal',sans-serif;font-size:15px;display:block}
 table.duty td.subj2 .shift .dt{display:block;font-size:12px;margin-top:4px;opacity:.9}
-table.duty td.cell .nmwrap{display:flex;flex-direction:column;gap:6px;align-items:center}
-table.duty td.cell .nm{font-weight:700;font-size:14px}
+table.duty td.typ{background:#F0F6F2;font-weight:800;color:#2E4A3C;text-align:center;width:120px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.duty td.nm{font-weight:700;font-size:14px;text-align:center}
 td.ctr{text-align:center;font-weight:700;vertical-align:middle}
 """
 doc=f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>{FONT}\n{CSS}\n{EXTRA}</style></head><body>{sheet}</body></html>'
