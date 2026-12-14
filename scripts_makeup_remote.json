@@ -7,9 +7,9 @@
  },
  "sheets": [
   {
-   "day": "",
-   "day_en": "",
-   "date": "",
+   "day": "الإثنين",
+   "day_en": "Monday",
+   "date": "2026/12/14",
    "subject": "الرياضيات",
    "subject_en": "Mathematics",
    "students": [
@@ -46,9 +46,48 @@
    ]
   },
   {
-   "day": "",
-   "day_en": "",
-   "date": "",
+   "day": "الإثنين",
+   "day_en": "Monday",
+   "date": "2026/12/14",
+   "subject": "الدراسات الاجتماعية والتربية الأخلاقية",
+   "subject_en": "Social Studies & Moral Education",
+   "students": [
+    {
+     "ar": "سلامه حمدان محمد خليفه العميمي",
+     "en": "Salama Hamdan Mohammed Khalifa Al Ameimi",
+     "grade": "السادس",
+     "no": ""
+    },
+    {
+     "ar": "شما سعود سيف مبارك السبوسي",
+     "en": "Shama Saud Saif Mubarak Al Sabousi",
+     "grade": "السادس",
+     "no": ""
+    },
+    {
+     "ar": "ميثاء محمد مهنا النوبى المحرمي",
+     "en": "Maitha Mohammed Muhanna Al Nubi Al Muharami",
+     "grade": "السابع",
+     "no": ""
+    },
+    {
+     "ar": "ساره امام بخش اسكندر يارخان",
+     "en": "Sara Imam Bakhsh Iskandar Yarkhan",
+     "grade": "الثامن",
+     "no": ""
+    },
+    {
+     "ar": "شيخه على راشد سعيد على",
+     "en": "Shaikha Ali Rashid Saeed Ali",
+     "grade": "الثامن",
+     "no": ""
+    }
+   ]
+  },
+  {
+   "day": "الثلاثاء",
+   "day_en": "Tuesday",
+   "date": "2026/12/15",
    "subject": "اللغة الإنجليزية",
    "subject_en": "English Language",
    "students": [
@@ -85,9 +124,9 @@
    ]
   },
   {
-   "day": "",
-   "day_en": "",
-   "date": "",
+   "day": "الأربعاء",
+   "day_en": "Wednesday",
+   "date": "2026/12/16",
    "subject": "العلوم",
    "subject_en": "Science",
    "students": [
@@ -124,48 +163,9 @@
    ]
   },
   {
-   "day": "",
-   "day_en": "",
-   "date": "",
-   "subject": "اللغة العربية",
-   "subject_en": "Arabic Language",
-   "students": [
-    {
-     "ar": "سلامه حمدان محمد خليفه العميمي",
-     "en": "Salama Hamdan Mohammed Khalifa Al Ameimi",
-     "grade": "السادس",
-     "no": ""
-    },
-    {
-     "ar": "شما سعود سيف مبارك السبوسي",
-     "en": "Shama Saud Saif Mubarak Al Sabousi",
-     "grade": "السادس",
-     "no": ""
-    },
-    {
-     "ar": "ميثاء محمد مهنا النوبى المحرمي",
-     "en": "Maitha Mohammed Muhanna Al Nubi Al Muharami",
-     "grade": "السابع",
-     "no": ""
-    },
-    {
-     "ar": "ساره امام بخش اسكندر يارخان",
-     "en": "Sara Imam Bakhsh Iskandar Yarkhan",
-     "grade": "الثامن",
-     "no": ""
-    },
-    {
-     "ar": "شيخه على راشد سعيد على",
-     "en": "Shaikha Ali Rashid Saeed Ali",
-     "grade": "الثامن",
-     "no": ""
-    }
-   ]
-  },
-  {
-   "day": "",
-   "day_en": "",
-   "date": "",
+   "day": "الأربعاء",
+   "day_en": "Wednesday",
+   "date": "2026/12/16",
    "subject": "التربية الإسلامية",
    "subject_en": "Islamic Education",
    "students": [
@@ -202,11 +202,11 @@
    ]
   },
   {
-   "day": "",
-   "day_en": "",
-   "date": "",
-   "subject": "الدراسات الاجتماعية والتربية الأخلاقية",
-   "subject_en": "Social Studies & Moral Education",
+   "day": "الخميس",
+   "day_en": "Thursday",
+   "date": "2026/12/17",
+   "subject": "اللغة العربية",
+   "subject_en": "Arabic Language",
    "students": [
     {
      "ar": "سلامه حمدان محمد خليفه العميمي",

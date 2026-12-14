@@ -48,10 +48,13 @@ def sig_cells():
 def namecell(ar,en):
     return f'<span class="ar">{e(ar)}</span>' + (f'<span class="en">{e(en)}</span>' if en else '')
 
+def daycell(r):
+    return f'<span class="ar">{e(r.get("day",""))}</span>' + (f'<span class="en">{e(r.get("date",""))}</span>' if r.get("date") else '')
+
 def hall_tbl(s):
     combined=s.get('combined')
     head='<tr>'+th('c-no','م','No.')+th('c-name','اسم الطالبة','Student Name')+th('c-grade','الصف','Grade')
-    if combined: head+=th('c-subj','المادة','Subject')
+    if combined: head+=th('c-day','اليوم والتاريخ','Day &amp; Date')+th('c-subj','المادة','Subject')
     else:        head+=th('c-num','الرقم','No.')
     head+=sig_heads()+'</tr>'
     body=[]
@@ -60,6 +63,7 @@ def hall_tbl(s):
         for i,r in enumerate(rws):
             body.append(f'<tr><td class="c-no">{i+1}</td><td class="nm">{namecell(r.get("ar",""),r.get("en",""))}</td>'
                         f'<td class="c-grade">{e(r.get("grade",""))}</td>'
+                        f'<td class="c-day">{daycell(r)}</td>'
                         f'<td class="c-subj">{namecell(r.get("subject",""),r.get("subject_en",""))}</td>'
                         f'{sig_cells()}</tr>')
     else:
@@ -135,8 +139,9 @@ td .en{display:block;font-size:8.6px;color:var(--mut);direction:ltr}
 td.nm{font-weight:700;text-align:right;padding-right:9px}
 td.nm .en{font-weight:600;text-align:left}
 td.c-subj .ar{font-weight:700}
-.htbl .c-no{width:30px}.htbl .c-grade{width:56px}.htbl .c-num{width:52px}
-.htbl .c-subj{width:150px}.htbl .c-sig{width:112px}
+.htbl .c-no{width:28px}.htbl .c-grade{width:50px}.htbl .c-num{width:52px}
+.htbl .c-day{width:92px}.htbl .c-subj{width:118px}.htbl .c-sig{width:96px}
+.htbl .c-day .en{font-weight:700;color:var(--green-d)}
 table.htbl td.sig{height:28px}
 table.htbl tr:nth-child(even) td{background:#FBFAF7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .note{background:#F4F8F5;border:1px solid #D7E7DD;border-right:4px solid var(--green);border-radius:6px;padding:7px 11px;font-size:10px;line-height:1.55;margin:8px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
