@@ -1,7 +1,15 @@
 {
+ "mode": "electronic",
  "blank_rows": 0,
+ "group": {
+  "ar": "تعلّم عن بُعد",
+  "en": "Distance Learning"
+ },
  "sheets": [
   {
+   "day": "",
+   "day_en": "",
+   "date": "",
    "subject": "الرياضيات",
    "subject_en": "Mathematics",
    "students": [
@@ -18,21 +26,9 @@
      "no": ""
     },
     {
-     "ar": "شما فيصل على سيف النقبي",
-     "en": "Shama Faisal Ali Saif Al Noqbi",
-     "grade": "السادس",
-     "no": ""
-    },
-    {
      "ar": "ميثاء محمد مهنا النوبى المحرمي",
      "en": "Maitha Mohammed Muhanna Al Nubi Al Muharami",
      "grade": "السابع",
-     "no": ""
-    },
-    {
-     "ar": "حصه فيصل خميس سالم الظاهري",
-     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
-     "grade": "الثامن",
      "no": ""
     },
     {
@@ -47,12 +43,12 @@
      "grade": "الثامن",
      "no": ""
     }
-   ],
-   "day": "",
-   "day_en": "",
-   "date": ""
+   ]
   },
   {
+   "day": "",
+   "day_en": "",
+   "date": "",
    "subject": "اللغة الإنجليزية",
    "subject_en": "English Language",
    "students": [
@@ -75,12 +71,6 @@
      "no": ""
     },
     {
-     "ar": "حصه فيصل خميس سالم الظاهري",
-     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
-     "grade": "الثامن",
-     "no": ""
-    },
-    {
      "ar": "ساره امام بخش اسكندر يارخان",
      "en": "Sara Imam Bakhsh Iskandar Yarkhan",
      "grade": "الثامن",
@@ -92,12 +82,12 @@
      "grade": "الثامن",
      "no": ""
     }
-   ],
-   "day": "",
-   "day_en": "",
-   "date": ""
+   ]
   },
   {
+   "day": "",
+   "day_en": "",
+   "date": "",
    "subject": "العلوم",
    "subject_en": "Science",
    "students": [
@@ -120,12 +110,6 @@
      "no": ""
     },
     {
-     "ar": "حصه فيصل خميس سالم الظاهري",
-     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
-     "grade": "الثامن",
-     "no": ""
-    },
-    {
      "ar": "ساره امام بخش اسكندر يارخان",
      "en": "Sara Imam Bakhsh Iskandar Yarkhan",
      "grade": "الثامن",
@@ -137,21 +121,15 @@
      "grade": "الثامن",
      "no": ""
     }
-   ],
-   "day": "",
-   "day_en": "",
-   "date": ""
+   ]
   },
   {
+   "day": "",
+   "day_en": "",
+   "date": "",
    "subject": "اللغة العربية",
    "subject_en": "Arabic Language",
    "students": [
-    {
-     "ar": "اسماء على سعيد داوود",
-     "en": "Asma Ali Saeed Dawood",
-     "grade": "السادس",
-     "no": ""
-    },
     {
      "ar": "سلامه حمدان محمد خليفه العميمي",
      "en": "Salama Hamdan Mohammed Khalifa Al Ameimi",
@@ -182,12 +160,12 @@
      "grade": "الثامن",
      "no": ""
     }
-   ],
-   "day": "",
-   "day_en": "",
-   "date": ""
+   ]
   },
   {
+   "day": "",
+   "day_en": "",
+   "date": "",
    "subject": "التربية الإسلامية",
    "subject_en": "Islamic Education",
    "students": [
@@ -221,12 +199,12 @@
      "grade": "الثامن",
      "no": ""
     }
-   ],
-   "day": "",
-   "day_en": "",
-   "date": ""
+   ]
   },
   {
+   "day": "",
+   "day_en": "",
+   "date": "",
    "subject": "الدراسات الاجتماعية والتربية الأخلاقية",
    "subject_en": "Social Studies & Moral Education",
    "students": [
@@ -260,10 +238,7 @@
      "grade": "الثامن",
      "no": ""
     }
-   ],
-   "day": "",
-   "day_en": "",
-   "date": ""
+   ]
   }
  ]
 }

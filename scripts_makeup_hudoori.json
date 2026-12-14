@@ -1,0 +1,53 @@
+{
+ "mode": "both",
+ "group": {
+  "ar": "حضوري",
+  "en": "On-site"
+ },
+ "sheets": [
+  {
+   "combined": true,
+   "day": "جميع الأيام",
+   "day_en": "All Days",
+   "subject": "متعددة",
+   "subject_en": "Multiple",
+   "rows": [
+    {
+     "ar": "اسماء على سعيد داوود",
+     "en": "Asma Ali Saeed Dawood",
+     "grade": "السادس",
+     "subject": "اللغة العربية",
+     "subject_en": "Arabic Language"
+    },
+    {
+     "ar": "شما فيصل على سيف النقبي",
+     "en": "Shama Faisal Ali Saif Al Noqbi",
+     "grade": "السادس",
+     "subject": "الرياضيات",
+     "subject_en": "Mathematics"
+    },
+    {
+     "ar": "حصه فيصل خميس سالم الظاهري",
+     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
+     "grade": "الثامن",
+     "subject": "الرياضيات",
+     "subject_en": "Mathematics"
+    },
+    {
+     "ar": "حصه فيصل خميس سالم الظاهري",
+     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
+     "grade": "الثامن",
+     "subject": "اللغة الإنجليزية",
+     "subject_en": "English Language"
+    },
+    {
+     "ar": "حصه فيصل خميس سالم الظاهري",
+     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
+     "grade": "الثامن",
+     "subject": "العلوم",
+     "subject_en": "Science"
+    }
+   ]
+  }
+ ]
+}
