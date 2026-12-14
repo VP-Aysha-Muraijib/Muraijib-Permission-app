@@ -1,0 +1,129 @@
+# -*- coding: utf-8 -*-
+import json, html as _h, sys
+BASE='/tmp/claude-0/-home-user-Muraijib-Permission-app/8f6a88b6-523b-54a7-a25d-16b0f2fb94db/scratchpad'
+SRC=sys.argv[1] if len(sys.argv)>1 else BASE+'/makeup.json'
+OUT=sys.argv[2] if len(sys.argv)>2 else BASE+'/makeup.html'
+d=json.load(open(SRC,encoding='utf-8'))
+FONT=open(BASE+'/gf_embedded.css',encoding='utf-8').read()
+CORNER=open(BASE+'/corner_uri.txt',encoding='utf-8').read().strip()
+SCHOOL="مدرسة مريجب — حلقة ثانية"; SCHOOL_EN="Muraijib School — Cycle 2"
+YEAR="2026 / 2027"
+BLANK=d.get('blank_rows',22)
+
+def e(x): return _h.escape(str(x) if x is not None else "")
+
+def th(ar,en): return f'<th><span class="ar">{ar}</span><span class="en">{en}</span></th>'
+
+def sess_tbl(s):
+    heads=(th("العام الدراسي","Academic Year")+th("المدرسة","School")+
+           th("اليوم والتاريخ","Day &amp; Date")+th("المادة","Subject")+th("نوع الاختبار","Exam Type"))
+    daytxt=f'{e(s.get("day",""))}'
+    if s.get("day_en"): daytxt+=f'<span class="en">{e(s["day_en"])}</span>'
+    if s.get("date"):   daytxt+=f'<span class="en">{e(s["date"])}</span>'
+    subjtxt=f'<span class="ar">{e(s.get("subject",""))}</span>'
+    if s.get("subject_en"): subjtxt+=f'<span class="en">{e(s["subject_en"])}</span>'
+    return (f'<table class="t sess"><tr>{heads}</tr>'
+            f'<tr><td>{YEAR}</td>'
+            f'<td><span class="ar">{SCHOOL}</span><span class="en">{SCHOOL_EN}</span></td>'
+            f'<td>{daytxt}</td>'
+            f'<td>{subjtxt}</td>'
+            f'<td><span class="ar">ورقي + إلكتروني للتصحيح</span><span class="en">Paper + Electronic (Correction)</span></td>'
+            f'</tr></table>')
+
+def rows(s):
+    studs=s.get('students',[]) or []
+    n=max(len(studs),BLANK)
+    out=[]
+    for i in range(n):
+        st=studs[i] if i<len(studs) else {}
+        ar=e(st.get('ar','')); en=e(st.get('en',''))
+        gr=e(st.get('grade','')); no=e(st.get('no',''))
+        nmcell=f'<span class="ar">{ar}</span>' + (f'<span class="en">{en}</span>' if en else '')
+        out.append(
+            f'<tr><td class="wn">{i+1}</td>'
+            f'<td class="nm">{nmcell}</td>'
+            f'<td class="gr">{gr}</td><td class="no">{no}</td>'
+            f'<td class="sig"></td><td class="sig"></td></tr>')
+    return "".join(out)
+
+def hall_tbl(s):
+    head=('<tr>'
+          +th("م","No.")
+          +th("اسم الطالبة","Student Name")
+          +th("الصف","Grade")
+          +th("الرقم","No.")
+          +th("توقيع الاختبار الورقي","Paper Exam Signature")
+          +th("توقيع التصحيح الإلكتروني","Electronic Correction Signature")
+          +'</tr>')
+    return f'<table class="t htbl">{head}{rows(s)}</table>'
+
+NOTE=('<div class="note">توقّع الطالبة في خانة «الاختبار الورقي» عند جلوسها للاختبار التعويضي الورقي، '
+      'ثم توقّع في خانة «التصحيح الإلكتروني» عند حضورها جلسة إدخال/تصحيح إجابتها إلكترونياً — بعلم إشراف الدور.'
+      '<span class="en">The student signs under “Paper Exam” when sitting the paper makeup test, and signs again under '
+      '“Electronic Correction” when attending the electronic entry/correction session — with the session supervisor’s knowledge.</span></div>')
+
+def foot(s):
+    return ('<div class="sgrid">'
+            '<div class="scell"><span class="slbl">عدد الطالبات<b>No. of Students</b></span><span class="sline"></span></div>'
+            '<div class="scell"><span class="slbl">اسم المراقِبة<b>Invigilator</b></span><span class="sline"></span></div>'
+            '<div class="scell"><span class="slbl">التوقيع<b>Signature</b></span><span class="sline"></span></div>'
+            '</div>')
+
+def page(s):
+    return (f'<section class="sheet"><div class="fcorner"></div>'
+            f'<div class="fhead"><span class="fcode">كشف التوقيع</span> الاختبار التعويضي'
+            f'<span class="hen">Makeup Examination — Students’ Signature Record</span></div><div class="frule"></div>'
+            f'<div class="formsub"><span class="ar">كشف توقيع الطالبات لأداء الاختبار التعويضي (ورقي) والتصحيح الإلكتروني — نهاية الفصل الدراسي الأول</span>'
+            f'<span class="en">Students’ signature record for the makeup exam (paper) &amp; electronic correction — End of Term 1</span></div>'
+            f'{sess_tbl(s)}'
+            f'{hall_tbl(s)}'
+            f'{NOTE}'
+            f'{foot(s)}'
+            f'<div class="rfoot">دليل تنظيم وإدارة الاختبارات المدرسية · العام الدراسي 2026/2027 · كشف توقيع الاختبار التعويضي '
+            f'— School Exams Management Guide · Makeup Exam Signature Record</div></section>')
+
+pages="".join(page(s) for s in d['sheets'])
+
+CSS="""
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#5E9A78;--green-d:#3E7A5E;--beige:#F5EFE8;--line:#D9D2C7;--ink:#33302B;--mut:#8A857C;--corner:url('__CORNER__')}
+@page{size:A4 portrait;margin:9mm}
+html,body{background:#fff;color:var(--ink);font-family:'Tajawal','Noto Kufi Arabic',sans-serif}
+.sheet{padding:0;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+.fcorner{height:34px;background:var(--corner) top right/auto 34px no-repeat;margin:2px 0 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fhead{font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:19px;text-align:right;line-height:1.25}
+.fhead .hen{display:block;font-size:12px;font-weight:700;color:var(--mut);direction:ltr}
+.fcode{color:var(--green);font-weight:900}
+.frule{height:2px;background:var(--green);margin:8px 0 5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.formsub{color:var(--mut);font-size:11.5px;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px;line-height:1.4}
+.formsub .en{display:block;font-size:10px;direction:ltr}
+table.t{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 6px}
+table.t.sess{margin:6px 0 10px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 6px;text-align:center;vertical-align:middle}
+table.t th{background:var(--beige);font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.t th .ar{display:block;font-size:11px}
+table.t th .en{display:block;font-size:8.3px;font-weight:600;color:var(--green-d);direction:ltr;letter-spacing:.1px;margin-top:1px}
+td .ar{display:block;font-size:11.5px}
+td .en{display:block;font-size:8.6px;color:var(--mut);direction:ltr}
+td.nm{font-weight:700;text-align:right;padding-right:9px}
+td.nm .en{font-weight:600;text-align:left}
+table.htbl th:nth-child(1),table.htbl td:nth-child(1){width:30px}
+table.htbl th:nth-child(3),table.htbl td:nth-child(3){width:52px}
+table.htbl th:nth-child(4),table.htbl td:nth-child(4){width:52px}
+table.htbl th:nth-child(5),table.htbl td:nth-child(5){width:118px}
+table.htbl th:nth-child(6),table.htbl td:nth-child(6){width:118px}
+table.htbl td.sig{height:27px}
+table.htbl tr:nth-child(even) td{background:#FBFAF7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.note{background:#F4F8F5;border:1px solid #D7E7DD;border-right:4px solid var(--green);border-radius:6px;padding:7px 11px;font-size:10px;line-height:1.55;margin:8px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.note .en{display:block;direction:ltr;color:var(--mut);font-size:9px;margin-top:3px;border-top:1px dashed #D7E7DD;padding-top:3px}
+.sgrid{display:flex;gap:10px;margin:10px 0 2px}
+.scell{flex:1;border:1px solid var(--line);border-radius:7px;padding:7px 10px;display:flex;flex-direction:column;gap:8px}
+.slbl{font-family:'Cairo','Tajawal',sans-serif;font-weight:800;font-size:11px;color:var(--green-d)}
+.slbl b{display:block;font-size:8.3px;font-weight:700;color:var(--mut);direction:ltr}
+.sline{height:17px;border-bottom:1.5px dotted var(--line)}
+.rfoot{text-align:center;font-size:8.3px;color:#B3AC9F;border-top:1.5px solid var(--green);padding-top:6px;margin-top:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+""".replace('__CORNER__',CORNER)
+doc=f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>{FONT}\n{CSS}</style></head><body>{pages}</body></html>'
+open(OUT,'w',encoding='utf-8').write(doc)
+print('ok | sheets',len(d['sheets']),'| blank_rows',BLANK)

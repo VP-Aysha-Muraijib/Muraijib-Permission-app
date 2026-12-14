@@ -1,0 +1,9 @@
+{
+  "blank_rows": 20,
+  "sheets": [
+    {"day": "الاثنين", "day_en": "Monday", "date": "", "subject": "", "subject_en": "", "students": []},
+    {"day": "الثلاثاء", "day_en": "Tuesday", "date": "", "subject": "", "subject_en": "", "students": []},
+    {"day": "الأربعاء", "day_en": "Wednesday", "date": "", "subject": "", "subject_en": "", "students": []},
+    {"day": "الخميس", "day_en": "Thursday", "date": "", "subject": "", "subject_en": "", "students": []}
+  ]
+}
