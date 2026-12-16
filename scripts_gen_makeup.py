@@ -42,7 +42,7 @@ def sig_heads():
     if MODE=='electronic':
         return th('c-sig','توقيع الاختبار الإلكتروني','Electronic Exam Signature')
     if MODE=='grades':
-        return (th('c-mark','الدرجة (من 100)','Mark (out of 100)')
+        return (th('c-mark','الدرجة (من 40)','Mark (out of 40)')
                 +th('c-csig','توقيع المصحِّحة','Marker Signature'))
     return (th('c-sig','توقيع الاختبار الورقي','Paper Exam Signature')
             +th('c-sig','توقيع التصحيح الإلكتروني','Electronic Correction Signature'))
@@ -89,8 +89,8 @@ def note():
         return ('<div class="note">اختبار إلكتروني فقط لطالبات التعلم عن بُعد — توقّع الطالبة في خانة «الاختبار الإلكتروني» عند أدائها الاختبار إلكترونياً بعلم إشراف الدور.'
                 '<span class="en">Electronic exam only for distance-learning students — the student signs under “Electronic Exam” upon sitting the test electronically, with the session supervisor’s knowledge.</span></div>')
     if MODE=='grades':
-        return ('<div class="note">تُرصد درجة الاختبار التعويضي الورقي (الكتابي) من 100 في الخانة المقابلة لكل طالبة، وتوقّع المصحِّحة بجانبها اعتماداً للدرجة — بعلم إشراف الدور.'
-                '<span class="en">The paper (written) makeup exam mark is recorded out of 100 beside each student, and the marker signs next to it to certify the mark — with the session supervisor’s knowledge.</span></div>')
+        return ('<div class="note">تُرصد درجة الاختبار التعويضي الورقي (الكتابي) من 40 في الخانة المقابلة لكل طالبة، وتوقّع المصحِّحة بجانبها اعتماداً للدرجة — بعلم إشراف الدور.'
+                '<span class="en">The paper (written) makeup exam mark is recorded out of 40 beside each student, and the marker signs next to it to certify the mark — with the session supervisor’s knowledge.</span></div>')
     return ('<div class="note">توقّع الطالبة في خانة «الاختبار الورقي» عند جلوسها للاختبار التعويضي الورقي، '
             'ثم توقّع في خانة «التصحيح الإلكتروني» عند حضورها جلسة إدخال/تصحيح إجابتها إلكترونياً — بعلم إشراف الدور.'
             '<span class="en">The student signs under “Paper Exam” when sitting the paper makeup test, and signs again under '
