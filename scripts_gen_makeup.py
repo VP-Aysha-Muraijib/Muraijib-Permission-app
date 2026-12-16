@@ -18,6 +18,8 @@ def th(cls,ar,en): return f'<th class="{cls}"><span class="ar">{ar}</span><span 
 def exam_type_cell():
     if MODE=='electronic':
         return '<span class="ar">إلكتروني فقط</span><span class="en">Electronic Only</span>'
+    if MODE=='grades':
+        return '<span class="ar">ورقي (اختبار كتابي)</span><span class="en">Paper (Written Exam)</span>'
     return '<span class="ar">ورقي + إلكتروني للتصحيح</span><span class="en">Paper + Electronic (Correction)</span>'
 
 def sess_tbl(s):
@@ -39,11 +41,16 @@ def sess_tbl(s):
 def sig_heads():
     if MODE=='electronic':
         return th('c-sig','توقيع الاختبار الإلكتروني','Electronic Exam Signature')
+    if MODE=='grades':
+        return (th('c-mark','الدرجة (من 100)','Mark (out of 100)')
+                +th('c-csig','توقيع المصحِّحة','Marker Signature'))
     return (th('c-sig','توقيع الاختبار الورقي','Paper Exam Signature')
             +th('c-sig','توقيع التصحيح الإلكتروني','Electronic Correction Signature'))
 
 def sig_cells():
-    return '<td class="sig"></td>' if MODE=='electronic' else '<td class="sig"></td><td class="sig"></td>'
+    if MODE=='electronic': return '<td class="sig"></td>'
+    if MODE=='grades':     return '<td class="sig mark"></td><td class="sig"></td>'
+    return '<td class="sig"></td><td class="sig"></td>'
 
 def namecell(ar,en):
     return f'<span class="ar">{e(ar)}</span>' + (f'<span class="en">{e(en)}</span>' if en else '')
@@ -81,6 +88,9 @@ def note():
     if MODE=='electronic':
         return ('<div class="note">اختبار إلكتروني فقط لطالبات التعلم عن بُعد — توقّع الطالبة في خانة «الاختبار الإلكتروني» عند أدائها الاختبار إلكترونياً بعلم إشراف الدور.'
                 '<span class="en">Electronic exam only for distance-learning students — the student signs under “Electronic Exam” upon sitting the test electronically, with the session supervisor’s knowledge.</span></div>')
+    if MODE=='grades':
+        return ('<div class="note">تُرصد درجة الاختبار التعويضي الورقي (الكتابي) من 100 في الخانة المقابلة لكل طالبة، وتوقّع المصحِّحة بجانبها اعتماداً للدرجة — بعلم إشراف الدور.'
+                '<span class="en">The paper (written) makeup exam mark is recorded out of 100 beside each student, and the marker signs next to it to certify the mark — with the session supervisor’s knowledge.</span></div>')
     return ('<div class="note">توقّع الطالبة في خانة «الاختبار الورقي» عند جلوسها للاختبار التعويضي الورقي، '
             'ثم توقّع في خانة «التصحيح الإلكتروني» عند حضورها جلسة إدخال/تصحيح إجابتها إلكترونياً — بعلم إشراف الدور.'
             '<span class="en">The student signs under “Paper Exam” when sitting the paper makeup test, and signs again under '
@@ -97,18 +107,29 @@ gchip=''
 if GROUP:
     gchip=f'<span class="gchip">{e(GROUP.get("ar",""))}<b>{e(GROUP.get("en",""))}</b></span>'
 
+GRADES=(MODE=='grades')
+HCODE='كشف الدرجات' if GRADES else 'كشف التوقيع'
+HEN=('Makeup Examination — Paper Exam Marks Record' if GRADES
+     else 'Makeup Examination — Students’ Signature Record')
+SUBAR=('كشف درجات الطالبات في الاختبار التعويضي الورقي (الكتابي) — نهاية الفصل الدراسي الأول' if GRADES
+       else 'كشف توقيع الطالبات لأداء الاختبار التعويضي — نهاية الفصل الدراسي الأول')
+SUBENG=('Students’ marks record for the paper (written) makeup exam — End of Term 1' if GRADES
+        else 'Students’ signature record for the makeup exam — End of Term 1')
+RFOOT=('كشف درجات الاختبار التعويضي — Makeup Exam Marks Record' if GRADES
+       else 'كشف توقيع الاختبار التعويضي — Makeup Exam Signature Record')
+
 def page(s):
     return (f'<section class="sheet"><div class="fcorner"></div>'
-            f'<div class="fhead"><span class="fcode">كشف التوقيع</span> الاختبار التعويضي{gchip}'
-            f'<span class="hen">Makeup Examination — Students’ Signature Record</span></div><div class="frule"></div>'
-            f'<div class="formsub"><span class="ar">كشف توقيع الطالبات لأداء الاختبار التعويضي — نهاية الفصل الدراسي الأول</span>'
-            f'<span class="en">Students’ signature record for the makeup exam — End of Term 1</span></div>'
+            f'<div class="fhead"><span class="fcode">{HCODE}</span> الاختبار التعويضي{gchip}'
+            f'<span class="hen">{HEN}</span></div><div class="frule"></div>'
+            f'<div class="formsub"><span class="ar">{SUBAR}</span>'
+            f'<span class="en">{SUBENG}</span></div>'
             f'{sess_tbl(s)}'
             f'{hall_tbl(s)}'
             f'{note()}'
             f'{foot()}'
-            f'<div class="rfoot">دليل تنظيم وإدارة الاختبارات المدرسية · العام الدراسي 2026/2027 · كشف توقيع الاختبار التعويضي '
-            f'— School Exams Management Guide · Makeup Exam Signature Record</div></section>')
+            f'<div class="rfoot">دليل تنظيم وإدارة الاختبارات المدرسية · العام الدراسي 2026/2027 · {RFOOT} '
+            f'· School Exams Management Guide</div></section>')
 
 pages="".join(page(s) for s in d['sheets'])
 
@@ -141,7 +162,9 @@ td.nm .en{font-weight:600;text-align:left}
 td.c-subj .ar{font-weight:700}
 .htbl .c-no{width:28px}.htbl .c-grade{width:50px}.htbl .c-num{width:52px}
 .htbl .c-day{width:92px}.htbl .c-subj{width:118px}.htbl .c-sig{width:96px}
+.htbl .c-mark{width:86px}.htbl .c-csig{width:120px}
 .htbl .c-day .en{font-weight:700;color:var(--green-d)}
+table.htbl td.sig.mark{background:#F4F8F5;font-weight:800;font-size:13px;color:var(--green-d);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 table.htbl td.sig{height:28px}
 table.htbl tr:nth-child(even) td{background:#FBFAF7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .note{background:#F4F8F5;border:1px solid #D7E7DD;border-right:4px solid var(--green);border-radius:6px;padding:7px 11px;font-size:10px;line-height:1.55;margin:8px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}

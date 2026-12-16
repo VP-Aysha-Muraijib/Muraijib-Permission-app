@@ -1,0 +1,81 @@
+{
+ "mode": "grades",
+ "group": {
+  "ar": "ورقي — حضوري",
+  "en": "Paper — On-site"
+ },
+ "sheets": [
+  {
+   "combined": true,
+   "day": "جميع الأيام",
+   "day_en": "All Days",
+   "subject": "متعددة",
+   "subject_en": "Multiple",
+   "rows": [
+    {
+     "ar": "شما فيصل على سيف النقبي",
+     "en": "Shama Faisal Ali Saif Al Noqbi",
+     "grade": "السادس",
+     "day": "الإثنين",
+     "date": "2026/12/14",
+     "subject": "الرياضيات",
+     "subject_en": "Mathematics"
+    },
+    {
+     "ar": "حصه فيصل خميس سالم الظاهري",
+     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
+     "grade": "الثامن",
+     "day": "الإثنين",
+     "date": "2026/12/14",
+     "subject": "الرياضيات",
+     "subject_en": "Mathematics"
+    },
+    {
+     "ar": "حصه فيصل خميس سالم الظاهري",
+     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
+     "grade": "الثامن",
+     "day": "الثلاثاء",
+     "date": "2026/12/15",
+     "subject": "اللغة الإنجليزية",
+     "subject_en": "English Language"
+    },
+    {
+     "ar": "حنان حمدان ميرزا خان حاصل خان",
+     "en": "Hanan Hamdan Mirza Khan Hasel Khan",
+     "grade": "الخامس",
+     "day": "الأربعاء",
+     "date": "2026/12/16",
+     "subject": "العلوم",
+     "subject_en": "Science"
+    },
+    {
+     "ar": "مهره سعيد محمد ابراهيم البلوشي",
+     "en": "Mahra Saeed Mohammed Ibrahim Al Balooshi",
+     "grade": "الخامس",
+     "day": "الأربعاء",
+     "date": "2026/12/16",
+     "subject": "العلوم",
+     "subject_en": "Science"
+    },
+    {
+     "ar": "حصه فيصل خميس سالم الظاهري",
+     "en": "Hessa Faisal Khamis Salem Al Dhaheri",
+     "grade": "الثامن",
+     "day": "الأربعاء",
+     "date": "2026/12/16",
+     "subject": "العلوم",
+     "subject_en": "Science"
+    },
+    {
+     "ar": "اسماء على سعيد داوود",
+     "en": "Asma Ali Saeed Dawood",
+     "grade": "السادس",
+     "day": "الخميس",
+     "date": "2026/12/17",
+     "subject": "اللغة العربية",
+     "subject_en": "Arabic Language"
+    }
+   ]
+  }
+ ]
+}
